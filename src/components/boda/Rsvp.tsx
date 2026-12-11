@@ -1,8 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import papelAcuarela from "@/assets/rsvp-papel.png";
-import { supabase } from "@/integrations/supabase/client";
-import { aRegistro, rsvpSchema, type RsvpInput } from "@/lib/rsvp";
+import { rsvpSchema, type RsvpInput } from "@/lib/rsvp";
 import papel from "@/assets/papel-relieve.jpg";
 import sello from "@/assets/sello-lacre.png";
 import { Revelar } from "./comunes";
@@ -29,7 +28,6 @@ export function Rsvp() {
   const [asiste, setAsiste] = useState<"si" | "no" | "">("");
   const [errores, setErrores] = useState<Partial<Record<"nombre" | "asiste" | "alergias" | "mensaje", string>>>({});
   const [errorGeneral, setErrorGeneral] = useState("");
-  const [errorCorreo, setErrorCorreo] = useState(false);
   const bloqueo = useRef(false);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -53,22 +51,26 @@ export function Rsvp() {
       return;
     }
     setErrores({});
-    setErrorCorreo(false);
-    bloqueo.current = true;
-    setEstado("enviando");
-    const { error } = await supabase.from("rsvps").insert(aRegistro(res.data));
-    if (error) {
-      bloqueo.current = false;
-      setEstado("editando");
-      setErrorGeneral("No hemos podido guardar tu confirmación. Por favor, inténtalo de nuevo en unos minutos.");
+    const hostname = window.location.hostname;
+    if (
+      !import.meta.env.PROD ||
+      import.meta.env.VITE_NETLIFY_FORMS_ENABLED !== "true" ||
+      hostname === "localhost" ||
+      hostname === "127.0.0.1"
+    ) {
+      setErrorGeneral("El formulario estará disponible cuando la invitación esté publicada en Netlify.");
       return;
     }
-    const hostname = window.location.hostname;
-    if (import.meta.env.PROD && import.meta.env.VITE_NETLIFY_FORMS_ENABLED === "true" && hostname !== "localhost" && hostname !== "127.0.0.1") {
-      void enviarAvisoNetlify(res.data).catch((error: unknown) => {
-        console.error("[Netlify Forms] No se pudo enviar el aviso de confirmación.", error);
-        setErrorCorreo(true);
-      });
+    bloqueo.current = true;
+    setEstado("enviando");
+    try {
+      await enviarAvisoNetlify(res.data);
+    } catch (error) {
+      console.error("[Netlify Forms] No se pudo enviar la confirmación.", error);
+      bloqueo.current = false;
+      setEstado("editando");
+      setErrorGeneral("No hemos podido enviar tu confirmación. Por favor, inténtalo de nuevo más tarde.");
+      return;
     }
     const final = res.data.asiste === "si" ? "ok-si" : "ok-no";
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("sin-animaciones");
@@ -97,7 +99,6 @@ export function Rsvp() {
                   ? "Hemos recibido tu confirmación. Nos hace mucha ilusión compartir este día contigo."
                   : "Sentiremos mucho que no puedas acompañarnos, pero agradecemos que nos lo hayas confirmado."}
               </p>
-              {errorCorreo && <p className="mx-auto mt-4 max-w-sm text-sm text-destructive">La confirmación se ha guardado, pero no se pudo enviar el aviso por correo.</p>}
             </div>
           ) : (
             <>

@@ -1,13 +1,8 @@
-<!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
+> Avoid rewriting published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it can disrupt the connected editor's project history.
 >
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+> Keep the connected branch in a working state so changes remain available in the editor.
 
 - Use transparent botanical assets for decorations crossing section boundaries so backgrounds and text remain visible.
 - Keep the story section height and both garland masks synchronized through `--historia-alto` so the side branches meet when its height changes.

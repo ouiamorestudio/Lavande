@@ -42,6 +42,16 @@ export function Cierre() {
         <img src={alianzas} alt="Dos alianzas de boda entrelazadas, pintadas en acuarela"
           width={832} height={483} loading="lazy" className="mx-auto mt-6 h-auto w-32 sm:w-36" />
       </div>
+      <p className="mx-auto mt-10 max-w-2xl px-5 text-xs leading-relaxed text-lavanda-oscura/75">
+        © {new Date().getFullYear()} Oui Amore Studio. Derechos reservados sobre
+        el diseño, la selección, la edición y la composición originales, y el
+        código propio. Las imágenes generadas con IA se usan conforme a las
+        condiciones de cada proveedor; sus resultados pueden no ser exclusivos
+        y pueden estar sujetos a derechos de terceros. Esta web se licencia
+        para la celebración contratada; no se permite copiar, reutilizar,
+        distribuir ni revender la plantilla sin autorización previa por
+        escrito.
+      </p>
     </footer>
   );
 }
