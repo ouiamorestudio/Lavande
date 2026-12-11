@@ -1,0 +1,34 @@
+- [x] Apertura tipo sobre con sello de lacre (estilo Bridgerton)
+- [x] Ilustraciones en acuarela de lavanda
+- [x] Animación de apertura como demo/floral, con lavandas
+- [x] Sobre I & Á primero; al abrir, portada con marco de lavandas animado sin click
+- [x] Quitar el papel de Nuestra historia y ajustar la cuenta atrás y la posición de la preboda
+- [x] Corregir los huecos claros bajo la guirnalda y comprobar la unión en móvil y escritorio
+- [x] Centrar la preboda entre las marcas y ajustar Sí, quiero con papel solo en el marco y más pétalos
+- [x] Quitar solo las flores móviles laterales de Preboda y equilibrar el bloque de Nuestra historia
+- [x] Sustituir el papel de la ceremonia por un marco ligero en acuarela y hacer caer los pétalos por encima de toda la sección
+- [x] Actualizar el nombre de la parroquia y su enlace de Google Maps, y reducir la altura del marco
+- [x] Quitar la cabecera y conservar solo las tres rayas con el menú desplegable
+- [x] Bajar el botón Cómo llegar dentro del marco y centrar el resto
+- [x] Volver a morado el título «Sí, quiero» y la hora, y dejar el botón más pequeño, a la izquierda y sin tocar ningún lado del marco
+- [x] Subir un poco la parroquia y la hora dentro del marco
+- [x] Subir un poco más la parroquia y la hora sin mover el botón
+- [x] Integrar la iglesia en acuarela sin fondo como transición hacia la siguiente sección, Banquete
+- [x] Renombrar la nueva sección y su enlace del menú a Celebración
+- [x] Poner en Celebración el nombre del sitio, un párrafo y el botón Cómo llegar
+- [x] Integrar la acuarela de la fiesta entre Celebración y Programa del día
+- [x] Igualar la letra de Programa del día a los otros títulos y quitar Sábado
+- [x] Subir Programa del día y sustituir la línea por un zigzag en acuarela con seis imágenes y pocas ramitas de lavanda
+- [x] Quitar Hora pendiente y unir las seis fotos con un recorrido de acuarela que empiece y termine en ellas
+- [x] Acercar las imágenes del programa y conectar las lavandas directamente a un tallo más fino
+- [x] Quitar el pequeño desplazamiento horizontal de toda la página en móvil
+- [x] Cambiar «Y en algún momento del camino…» por «En algún momento del camino…» en Nuestra historia
+- [x] Pintar el tallo del programa en acuarela con lavandas nacidas de él, pasarlo por detrás de las fotos, pegar los títulos y acercar las fotos
+- [x] Al abrirse el sobre, mostrar en su interior la parte de la portada en lugar del color liso
+- [x] Programa: acercar un poco más las fotos y poner los títulos con la letra, tamaño y color de «Nos casamos»
+- [x] Quitar «Los horarios se publicarán…» y la sección Transporte; «Nos acompañas» tras el programa con guirnalda
+- [x] Confirmación en acuarela con nota individual y transporte de opción múltiple (3 trayectos)
+- [x] Al enviar la confirmación, convertirla en un sobre realista que sale volando
+- [x] Rellenar la lista de boda con el IBAN facilitado y el titular «Isabel Amor»
+- [x] Subir Lista de boda y crear el cierre con guirnalda de pétalos, caída animada y alianzas en acuarela
+- [x] Mantener la guirnalda en su sitio, subir solo el título y el marco, y evitar el rebote automático del final

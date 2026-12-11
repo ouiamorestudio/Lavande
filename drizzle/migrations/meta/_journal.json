@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793109366912,
+      "tag": "0000_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795439682287,
+      "tag": "0001_rsvps_validar_insercion",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796900180009,
+      "tag": "0002_rsvp_bus_hotel_iglesia",
+      "breakpoints": true
+    }
+  ]
+}
