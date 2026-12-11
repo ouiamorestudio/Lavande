@@ -1,14 +1,6 @@
-# Welcome to your Lovable project
+# Lavande
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+Wedding website for the Lavande celebration.
 
 ## Development
 
@@ -23,7 +15,7 @@ npm run dev
 
 ## RSVP email notifications on Netlify
 
-The RSVP form is saved to Supabase and, on production builds deployed to Netlify, submitted to Netlify Forms for email notifications. No custom domain or email API key is required.
+The RSVP form is submitted directly to Netlify Forms, which stores the responses and can send email notifications. It does not require a Supabase project, custom domain, or email API key.
 
 After deploying, enable form detection in the Netlify site’s **Forms** settings and redeploy. Then add an email notification for the `confirmacion-boda` form to `ouiamorestudio@gmail.com` and confirm that address if Netlify asks. The static form declaration used for deploy-time detection is in `public/netlify-forms.html`.
 
