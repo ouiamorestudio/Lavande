@@ -1,12 +1,12 @@
-import ceremonia from "@/assets/programa-ceremonia.png.asset.json";
-import traslado from "@/assets/programa-traslado.png.asset.json";
-import coctel from "@/assets/programa-coctel.png.asset.json";
-import banquete from "@/assets/programa-banquete.png.asset.json";
-import tarta from "@/assets/programa-tarta.png.asset.json";
-import fiesta from "@/assets/programa-fiesta.png.asset.json";
-import tallo1 from "@/assets/programa-tallo-1.png.asset.json";
-import tallo2 from "@/assets/programa-tallo-2.png.asset.json";
-import tallo3 from "@/assets/programa-tallo-3.png.asset.json";
+import ceremonia from "@/assets/programa-ceremonia.png";
+import traslado from "@/assets/programa-traslado.png";
+import coctel from "@/assets/programa-coctel.png";
+import banquete from "@/assets/programa-banquete.png";
+import tarta from "@/assets/programa-tarta.png";
+import fiesta from "@/assets/programa-fiesta.png";
+import tallo1 from "@/assets/programa-tallo-1.png";
+import tallo2 from "@/assets/programa-tallo-2.png";
+import tallo3 from "@/assets/programa-tallo-3.png";
 import { boda } from "@/config/boda";
 import { Revelar } from "./comunes";
 
@@ -26,7 +26,7 @@ export function Programa() {
           {tallos.slice(0, boda.programa.length - 1).map((tallo, i) => (
             <img
               key={i}
-              src={tallo.url}
+              src={tallo}
               alt=""
               aria-hidden
               loading="lazy"
@@ -44,9 +44,9 @@ export function Programa() {
                       {/* Silueta del color del fondo: el tallo pasa por detrás de cada acuarela. */}
                       <span aria-hidden className="programa-velo absolute inset-0" />
                       <span aria-hidden className="programa-silueta absolute inset-0">
-                        <span className="absolute inset-0 bg-fondo-marco" style={{ maskImage: `url(${imagen.url})` }} />
+                        <span className="absolute inset-0 bg-fondo-marco" style={{ maskImage: `url(${imagen})` }} />
                       </span>
-                      <img src={imagen.url} alt={`Acuarela: ${p.titulo.toLowerCase()}`} width={1000} height={560} loading="lazy" className="relative h-full w-full object-contain" />
+                      <img src={imagen} alt={`Acuarela: ${p.titulo.toLowerCase()}`} width={1000} height={560} loading="lazy" className="relative h-full w-full object-contain" />
                     </div>
                     <figcaption className="programa-titulo etiqueta text-[0.6rem] text-lavanda-oscura">
                       <h3 className="font-sans">{p.titulo}</h3>

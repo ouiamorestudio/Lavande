@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Mathilde";
-  src: url("/__l5e/assets-v1/40d76464-1b46-4339-9526-b45e9e3444db/mathilde.otf") format("opentype");
+  src: url("./assets/mathilde.otf") format("opentype");
   font-display: swap;
 }
 

@@ -1,17 +1,17 @@
-import petalo1 from "@/assets/petalo1.png.asset.json";
-import petalo2 from "@/assets/petalo2.png.asset.json";
-import petalo3 from "@/assets/petalo3.png.asset.json";
-import petalo4 from "@/assets/petalo4.png.asset.json";
-import petalo5 from "@/assets/petalo5.png.asset.json";
-import petalo6 from "@/assets/petalo6.png.asset.json";
-import marcoCeremonia from "@/assets/marco-ceremonia-relieve-acuarela.png.asset.json";
-import iglesia from "@/assets/iglesia-herreruela-acuarela.png.asset.json";
-import fiesta from "@/assets/celebracion-acuarela.png.asset.json";
+import petalo1 from "@/assets/petalo1.png";
+import petalo2 from "@/assets/petalo2.png";
+import petalo3 from "@/assets/petalo3.png";
+import petalo4 from "@/assets/petalo4.png";
+import petalo5 from "@/assets/petalo5.png";
+import petalo6 from "@/assets/petalo6.png";
+import marcoCeremonia from "@/assets/marco-ceremonia-relieve-acuarela.png";
+import iglesia from "@/assets/iglesia-herreruela-acuarela.png";
+import fiesta from "@/assets/celebracion-acuarela.png";
 import { ChevronDown, MapPin } from "lucide-react";
 import { useState } from "react";
-import plaza from "@/assets/plaza-herreruela-sin-cielo.png.asset.json";
-import silueta from "@/assets/preboda-silueta-ajustada.png.asset.json";
-import fondoVerde from "@/assets/preboda-fondo-verde.jpg.asset.json";
+import plaza from "@/assets/plaza-herreruela-sin-cielo.png";
+import silueta from "@/assets/preboda-silueta-ajustada.png";
+import fondoVerde from "@/assets/preboda-fondo-verde.jpg";
 import { boda } from "@/config/boda";
 import { BotonMapa, Revelar } from "./comunes";
 export { Programa } from "./ProgramaDelDia";
@@ -22,11 +22,11 @@ export function Preboda() {
     <section id="preboda" aria-labelledby="preboda-t" className="relative scroll-mt-16 overflow-x-clip bg-background">
       {/* Crema que baja justo hasta el borde inferior de la guirnalda del cruce: el verde la delinea.
           Mismo ancho y centrado que la guirnalda (GuirnaldaCruce). */}
-      <img src={silueta.url} alt="" aria-hidden width={1024} height={314}
+      <img src={silueta} alt="" aria-hidden width={1024} height={314}
         className="pointer-events-none absolute left-1/2 top-0 z-[5] h-auto w-(--gw) max-w-none -translate-x-1/2 -translate-y-px [--gw:108vw] sm:[--gw:1150px]" />
       {/* El recorte crema queda dentro de las flores: los huecos inferiores dejan ver el verde. */}
       <div className="relative flex min-h-[85svh] flex-col items-center justify-center overflow-hidden bg-verde-hoja px-16 pb-[66vw] pt-12 text-crema sm:pb-[600px]">
-        <img src={fondoVerde.url} alt="" aria-hidden width={1024} height={1536}
+        <img src={fondoVerde} alt="" aria-hidden width={1024} height={1536}
           className="pointer-events-none absolute inset-0 h-full w-full object-fill" />
         <Revelar className="relative translate-y-4 w-full max-w-[15rem] text-center sm:max-w-xs">
           <h2 id="preboda-t" className="font-cursiva whitespace-nowrap py-2 text-[4.4rem] leading-[1.1] text-crema sm:text-[5.5rem]">Preboda</h2>
@@ -43,7 +43,7 @@ export function Preboda() {
         </Revelar>
       </div>
       {/* La plaza recortada (sin papel) se superpone al verde; su suelo baja sobre la sección siguiente. */}
-      <img src={plaza.url} alt="Ilustración en acuarela de una plaza de pueblo con fuente, olivos, lavandas y guirnaldas de luces"
+      <img src={plaza} alt="Ilustración en acuarela de una plaza de pueblo con fuente, olivos, lavandas y guirnaldas de luces"
         width={1313} height={729} loading="lazy"
         className="relative left-1/2 z-[1] -mt-[56vw] block h-auto w-[120vw] max-w-none -translate-x-1/2 sm:-mt-[530px] sm:w-[1100px]" />
     </section>
@@ -64,7 +64,7 @@ function PetalosCeremonia() {
       {CAIDAS.map((c, i) => {
         const petalo = PETALOS[i % PETALOS.length];
         if (!petalo) return null;
-        return <img key={i} src={petalo.url} alt="" width={c.w}
+        return <img key={i} src={petalo} alt="" width={c.w}
           className="animate-caer-petalo absolute top-0 h-auto opacity-0"
           style={{ left: c.left, animationDelay: c.delay }} />;
       })}
@@ -82,7 +82,7 @@ export function GranDia() {
           <h2 id="gran-dia-t" className="mt-3 whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Sí, quiero</h2>
         </header>
         <div className="relative isolate mx-auto flex aspect-[7/6] max-w-sm flex-col justify-center px-9 pb-16 pt-8 text-center sm:px-12">
-          <img src={marcoCeremonia.url} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
+          <img src={marcoCeremonia} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
           <div className="-translate-y-2">
             <p className="font-titulo-historia text-[1.7rem] leading-tight text-verde-hoja">{boda.ceremonia.nombre}</p>
             <span aria-hidden className="mx-auto mt-4 block h-px w-14 bg-verde-hoja/25" />
@@ -93,7 +93,7 @@ export function GranDia() {
           </div>
         </div>
       </Revelar>
-      <img src={iglesia.url} alt="Acuarela de la iglesia de Herreruela con los novios, olivos y lavandas"
+      <img src={iglesia} alt="Acuarela de la iglesia de Herreruela con los novios, olivos y lavandas"
         width={1270} height={691} loading="lazy"
         className="relative left-1/2 mt-10 block h-auto w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]" />
     </section>
@@ -116,7 +116,7 @@ export function Celebracion() {
         {r.hora && <p className="mt-6 font-serif text-xl text-provenza">{r.hora}</p>}
         <BotonMapa href={r.mapa} className="mt-9 gap-1.5 border-verde-hoja px-4 py-2 text-[0.6rem] text-verde-hoja hover:bg-verde-hoja hover:text-crema" />
       </Revelar>
-      <img src={fiesta.url} alt="Acuarela de una celebración al aire libre con música, baile y guirnaldas de luces"
+      <img src={fiesta} alt="Acuarela de una celebración al aire libre con música, baile y guirnaldas de luces"
         width={1672} height={941} loading="lazy"
         className="relative left-1/2 mt-10 block h-auto w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]" />
     </section>
@@ -131,7 +131,7 @@ export function ListaBoda() {
       <Revelar className="mx-auto max-w-5xl">
         <h2 id="lista-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Lista de boda</h2>
         <div className="relative isolate mx-auto mt-6 flex aspect-[7/6] max-w-sm flex-col items-center justify-center px-12 pb-12 pt-8">
-          <img src={marcoCeremonia.url} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
+          <img src={marcoCeremonia} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
           {visible ? (
             <div role="status" className="aparecer font-serif text-provenza">
               {l.titular && (

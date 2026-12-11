@@ -1,4 +1,4 @@
-import guirnaldas from "@/assets/guirnaldas-cruce-plano.png.asset.json";
+import guirnaldas from "@/assets/guirnaldas-cruce-plano.png";
 
 /*
  * Dos guirnaldas que se cruzan sobre el límite inferior de una sección.
@@ -26,7 +26,7 @@ export function GuirnaldaCruce({ desde, sentido = "baja" }: { desde: string; sen
     <>
       {desde && <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-full z-[5] h-48 -translate-y-px bg-linear-to-b ${desde} to-transparent sm:h-72`} />}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-full z-10 flex justify-center">
-        <img src={guirnaldas.url} alt="" loading="lazy" width={1024} height={1536}
+        <img src={guirnaldas} alt="" loading="lazy" width={1024} height={1536}
           style={{ maskImage: mascara, WebkitMaskImage: mascara }}
           className={`h-auto w-(--gw) max-w-none shrink-0 [--gw:108vw] sm:[--gw:1150px] ${sube ? "-translate-y-[79.5%] -scale-y-100" : "-translate-y-[20.5%]"}`} />
       </div>
