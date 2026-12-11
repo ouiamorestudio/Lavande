@@ -1,11 +1,11 @@
-import guirnalda from "@/assets/guirnalda-petalos-acuarela.png.asset.json";
-import alianzas from "@/assets/alianzas-acuarela.png.asset.json";
-import petalo1 from "@/assets/petalo1.png.asset.json";
-import petalo2 from "@/assets/petalo2.png.asset.json";
-import petalo3 from "@/assets/petalo3.png.asset.json";
-import petalo4 from "@/assets/petalo4.png.asset.json";
-import petalo5 from "@/assets/petalo5.png.asset.json";
-import petalo6 from "@/assets/petalo6.png.asset.json";
+import guirnalda from "@/assets/guirnalda-petalos-acuarela.png";
+import alianzas from "@/assets/alianzas-acuarela.png";
+import petalo1 from "@/assets/petalo1.png";
+import petalo2 from "@/assets/petalo2.png";
+import petalo3 from "@/assets/petalo3.png";
+import petalo4 from "@/assets/petalo4.png";
+import petalo5 from "@/assets/petalo5.png";
+import petalo6 from "@/assets/petalo6.png";
 
 const PETALOS = [petalo1, petalo2, petalo3, petalo4, petalo5, petalo6];
 const CAIDAS = [
@@ -24,12 +24,12 @@ export function Cierre() {
         {CAIDAS.map((c, i) => {
           const petalo = PETALOS[i % PETALOS.length];
           if (!petalo) return null;
-          return <img key={i} src={petalo.url} alt="" width={c.w}
+          return <img key={i} src={petalo} alt="" width={c.w}
             className="animate-caer-petalo absolute top-[3%] h-auto opacity-0"
             style={{ left: c.left, animationDelay: c.delay }} />;
         })}
       </div>
-      <img src={guirnalda.url} alt="" aria-hidden width={1904} height={552} loading="lazy"
+      <img src={guirnalda} alt="" aria-hidden width={1904} height={552} loading="lazy"
         className="relative z-20 block h-auto w-full" />
       <div className="relative z-10 mx-auto -mt-2 max-w-lg px-5">
         <p className="mx-auto max-w-md font-cursiva text-[1.9rem] leading-[1.2] text-provenza sm:max-w-lg sm:text-[2.4rem]">
@@ -39,7 +39,7 @@ export function Cierre() {
         <p className="mt-3 font-manuscrita text-[1.8rem] leading-none not-italic [word-spacing:0.12em] text-provenza sm:text-[2rem]">
           Isabel <span className="text-[0.8em]">&amp;</span> Álvaro
         </p>
-        <img src={alianzas.url} alt="Dos alianzas de boda entrelazadas, pintadas en acuarela"
+        <img src={alianzas} alt="Dos alianzas de boda entrelazadas, pintadas en acuarela"
           width={832} height={483} loading="lazy" className="mx-auto mt-6 h-auto w-32 sm:w-36" />
       </div>
     </footer>

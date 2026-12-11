@@ -1,14 +1,15 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
-import papelAcuarela from "@/assets/rsvp-papel-acuarela.png.asset.json";
+import papelAcuarela from "@/assets/rsvp-papel.png";
 import { supabase } from "@/integrations/supabase/client";
-import { aRegistro, rsvpSchema } from "@/lib/rsvp";
+import { aRegistro, rsvpSchema, type RsvpInput } from "@/lib/rsvp";
 import papel from "@/assets/papel-relieve.jpg";
 import sello from "@/assets/sello-lacre.png";
 import { Revelar } from "./comunes";
 import { SeparadorLavanda } from "./SeparadorLavanda";
 
 type Estado = "editando" | "enviando" | "volando" | "ok-si" | "ok-no";
+const NOMBRE_FORMULARIO = "confirmacion-boda";
 
 /** Duración total del sobre que se cierra y sale volando (ms). */
 const VUELO = 3000;
@@ -28,6 +29,7 @@ export function Rsvp() {
   const [asiste, setAsiste] = useState<"si" | "no" | "">("");
   const [errores, setErrores] = useState<Partial<Record<"nombre" | "asiste" | "alergias" | "mensaje", string>>>({});
   const [errorGeneral, setErrorGeneral] = useState("");
+  const [errorCorreo, setErrorCorreo] = useState(false);
   const bloqueo = useRef(false);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -51,6 +53,7 @@ export function Rsvp() {
       return;
     }
     setErrores({});
+    setErrorCorreo(false);
     bloqueo.current = true;
     setEstado("enviando");
     const { error } = await supabase.from("rsvps").insert(aRegistro(res.data));
@@ -59,6 +62,13 @@ export function Rsvp() {
       setEstado("editando");
       setErrorGeneral("No hemos podido guardar tu confirmación. Por favor, inténtalo de nuevo en unos minutos.");
       return;
+    }
+    const hostname = window.location.hostname;
+    if (import.meta.env.PROD && import.meta.env.VITE_NETLIFY_FORMS_ENABLED === "true" && hostname !== "localhost" && hostname !== "127.0.0.1") {
+      void enviarAvisoNetlify(res.data).catch((error: unknown) => {
+        console.error("[Netlify Forms] No se pudo enviar el aviso de confirmación.", error);
+        setErrorCorreo(true);
+      });
     }
     const final = res.data.asiste === "si" ? "ok-si" : "ok-no";
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("sin-animaciones");
@@ -75,7 +85,7 @@ export function Rsvp() {
     <section id="rsvp" aria-labelledby="rsvp-t" className="relative scroll-mt-16 bg-fondo-marco px-4 pb-6 pt-10 sm:pb-10 sm:pt-16">
       <Revelar className="mx-auto max-w-xl">
         <div id="rsvp-tarjeta" className="rsvp-tarjeta relative mx-auto flex flex-col min-h-[calc(100svh-2rem)] px-7 pb-10 pt-6 sm:px-14 sm:pb-14 sm:pt-10"
-          style={{ borderImage: `url(${papelAcuarela.url}) 40% 44% fill / 6.5rem / 0 round` }}>
+          style={{ borderImage: `url(${papelAcuarela}) 40% 44% fill / 6.5rem / 0 round` }}>
           <h2 id="rsvp-t" className={`${estado === "editando" || estado === "enviando" ? "" : "sr-only"} whitespace-nowrap py-1 pl-[32%] text-center font-cursiva text-[2.9rem] leading-[2.875rem] text-provenza sm:pl-[28%] sm:text-[4.1rem] sm:leading-[4.14rem]`}>¿Nos acompañas?</h2>
           {estado === "volando" ? (
             <SobreVolando />
@@ -87,6 +97,7 @@ export function Rsvp() {
                   ? "Hemos recibido tu confirmación. Nos hace mucha ilusión compartir este día contigo."
                   : "Sentiremos mucho que no puedas acompañarnos, pero agradecemos que nos lo hayas confirmado."}
               </p>
+              {errorCorreo && <p className="mx-auto mt-4 max-w-sm text-sm text-destructive">La confirmación se ha guardado, pero no se pudo enviar el aviso por correo.</p>}
             </div>
           ) : (
             <>
@@ -98,7 +109,9 @@ export function Rsvp() {
                 deberá rellenar y enviar su propia confirmación.
               </p>
 
-              <form onSubmit={enviar} noValidate className="mt-4 space-y-4 sm:space-y-6">
+              <form name={NOMBRE_FORMULARIO} data-netlify="true" onSubmit={enviar} noValidate className="mt-4 space-y-4 sm:space-y-6">
+                <input type="hidden" name="form-name" value={NOMBRE_FORMULARIO} />
+                <input type="hidden" name="subject" value="Nueva confirmación de boda" />
                 <div>
                   <label htmlFor="nombre" className={etiqueta}>Nombre y apellidos *</label>
                   <input id="nombre" name="nombre" autoComplete="name" maxLength={150} className={`${campo} mt-1`}
@@ -166,6 +179,28 @@ export function Rsvp() {
     </section>
     </>
   );
+}
+
+async function enviarAvisoNetlify(datos: RsvpInput) {
+  const valores = new URLSearchParams({
+    "form-name": NOMBRE_FORMULARIO,
+    subject: "Nueva confirmación de boda",
+    nombre: datos.nombre,
+    asiste: datos.asiste === "si" ? "Sí" : "No",
+    busHotel: datos.asiste === "si" && datos.busHotel ? "Sí" : "No",
+    busIda: datos.asiste === "si" && datos.busIda ? "Sí" : "No",
+    busVuelta: datos.asiste === "si" && datos.busVuelta ? "Sí" : "No",
+    alergias: datos.asiste === "si" ? datos.alergias : "",
+    mensaje: datos.mensaje || "",
+  });
+  const response = await fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: valores.toString(),
+  });
+  if (!response.ok) {
+    throw new Error(`El servicio de formularios respondió con HTTP ${response.status}.`);
+  }
 }
 
 /** La confirmación se dobla en un sobre de papel gofrado, se cierra con el lacre y sale volando. */

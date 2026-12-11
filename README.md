@@ -21,6 +21,12 @@ npm i
 npm run dev
 ```
 
+## RSVP email notifications on Netlify
+
+The RSVP form is saved to Supabase and, on production builds deployed to Netlify, submitted to Netlify Forms for email notifications. No custom domain or email API key is required.
+
+After deploying, enable form detection in the Netlify site’s **Forms** settings and redeploy. Then add an email notification for the `confirmacion-boda` form to `ouiamorestudio@gmail.com` and confirm that address if Netlify asks. The static form declaration used for deploy-time detection is in `public/netlify-forms.html`.
+
 ## Built with
 
 - TanStack Start
