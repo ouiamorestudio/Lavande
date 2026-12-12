@@ -324,7 +324,7 @@ async function enviarAvisoNetlify(datos: RsvpInput) {
     busVuelta: datos.asiste === "si" && datos.busVuelta ? "Sí" : "No",
     mensaje: datos.mensaje || "",
   });
-  const response = await fetch("/", {
+  const response = await fetch("/Favicon.png", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: valores.toString(),
