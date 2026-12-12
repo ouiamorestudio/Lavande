@@ -310,10 +310,18 @@ body:has(.sobre-viewport) > .fondo-sobre { display: block; }
     max-width: 100svh;
     margin-inline: auto;
   }
+  .sobre-viewport {
+    --sobre-mesa: transparent;
+  }
   .sobre-3d {
     height: auto;
     max-height: none;
-    width: max(100%, 140dvh);
+    width: 140svh;
+  }
+  .fondo-sobre {
+    left: 50%;
+    width: 140svh;
+    transform: translateX(-50%);
   }
   nav[aria-label="Principal"] {
     right: max(calc((100vw - 100svh) / 2 + 1rem), 1rem);
