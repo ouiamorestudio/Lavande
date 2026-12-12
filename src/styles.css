@@ -117,7 +117,6 @@
     overflow-x: clip;
     background-color: var(--color-background);
     background-image: var(--textura-papel);
-    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-weight: 300;
@@ -125,6 +124,24 @@
   h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
+
+.fondo-sobre {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100lvh;
+  background-color: #e8e0d0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+body:has(.sobre-viewport) > .fondo-sobre { visibility: visible; }
+.contenido-app { position: relative; z-index: 1; }
 
 @utility papel {
   background-color: var(--card);
@@ -284,6 +301,11 @@
   }
   nav[aria-label="Principal"] {
     right: max(calc((100vw - 1024px) / 2 + 1rem), 1rem);
+  }
+  .fondo-sobre {
+    left: 50%;
+    width: min(100vw, 1024px);
+    transform: translateX(-50%);
   }
 }
 .historia-papel { border-radius: 50% / 12%; }
