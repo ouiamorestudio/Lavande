@@ -52,7 +52,7 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
       style={{ opacity: ab ? 0 : 1, transition: `opacity ${FUNDIDO}ms ease-in-out ${AL_45}ms` }}>
-      <div className="sobre-3d relative aspect-[7/5] h-[100svh] shrink-0 sm:h-auto sm:w-[min(82vw,620px)] sm:shadow-[0_25px_45px_-18px_oklch(0.3_0.03_80/0.55)]">
+      <div className="sobre-3d relative aspect-[7/5] h-[100dvh] shrink-0 sm:h-auto sm:w-[min(82vw,620px)] sm:shadow-[0_25px_45px_-18px_oklch(0.3_0.03_80/0.55)]">
         {/* Mesa alrededor del sobre: una sombra enorme pinta el fondo sin tapar el interior */}
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "0 0 0 200vmax var(--crema-oscura)" }} />
         {/* Interior: al abrirse es una ventana a la portada, como si la invitación estuviera dentro */}
@@ -90,7 +90,7 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
           </button>
         </div>
       </div>
-      <span className={`etiqueta pointer-events-none absolute bottom-[12svh] left-0 right-0 text-center text-provenza transition-opacity ${ab ? "opacity-0" : ""}`}>
+      <span className={`etiqueta pointer-events-none absolute bottom-[12dvh] left-0 right-0 text-center text-provenza transition-opacity ${ab ? "opacity-0" : ""}`}>
         {listo ? "Toca el sello para abrirlo" : "Cargando…"}
       </span>
     </div>
