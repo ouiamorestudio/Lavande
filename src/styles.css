@@ -257,6 +257,13 @@
     width: 140dvh;
   }
 }
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  .sobre-3d {
+    height: auto;
+    max-height: none;
+    width: max(100vw, 140dvh);
+  }
+}
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   html {
     background-color: var(--fondo-marco);
@@ -270,6 +277,10 @@
     right: auto;
     width: min(100vw, 1024px);
     transform: translateX(-50%);
+  }
+  .sobre-3d {
+    max-height: none;
+    width: max(100%, 140dvh);
   }
   nav[aria-label="Principal"] {
     right: max(calc((100vw - 1024px) / 2 + 1rem), 1rem);
