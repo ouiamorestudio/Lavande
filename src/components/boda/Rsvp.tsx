@@ -15,9 +15,9 @@ const VUELO = 3000;
 
 /* Campos finos, solo con línea inferior, como si se escribiera sobre la tarjeta. */
 const campo =
-  "min-h-9 w-full min-w-0 border-0 border-b border-lavanda/60 bg-transparent px-1 py-0 font-serif text-[clamp(1.0625rem,4.35vw,1.3125rem)] leading-6 text-provenza placeholder:text-provenza/35 transition-colors focus:border-lavanda-oscura focus:outline-hidden";
+  "min-h-9 w-full min-w-0 border-0 border-b border-lavanda/60 bg-transparent px-1 py-0 font-serif text-[clamp(1.0625rem,4.35cqw,1.3125rem)] leading-6 text-provenza placeholder:text-provenza/35 transition-colors focus:border-lavanda-oscura focus:outline-hidden";
 const etiqueta =
-  "etiqueta block max-w-full text-[clamp(0.76rem,3.5vw,0.84rem)] leading-relaxed tracking-[0.12em] text-lavanda-oscura";
+  "etiqueta block max-w-full text-[clamp(0.76rem,3.5cqw,0.84rem)] leading-relaxed tracking-[0.12em] text-lavanda-oscura";
 
 const trayectos = [
   ["busHotel", "Sí, del hotel a la iglesia"],
@@ -108,19 +108,19 @@ export function Rsvp() {
       <section
         id="rsvp"
         aria-labelledby="rsvp-t"
-        className="relative scroll-mt-16 bg-fondo-marco px-[clamp(0.75rem,4vw,1.5rem)] pb-[clamp(0.5rem,2vw,1rem)] pt-[clamp(0.75rem,4vw,2rem)]"
+        className="relative scroll-mt-16 bg-fondo-marco px-[clamp(0.75rem,4cqw,1.5rem)] pb-[clamp(0.5rem,2cqw,1rem)] pt-[clamp(0.75rem,4cqw,2rem)]"
       >
         <Revelar className="mx-auto w-full max-w-xl">
           <div
             id="rsvp-tarjeta"
-            className="rsvp-tarjeta relative mx-auto flex min-w-0 flex-col px-[clamp(1rem,8vw,3.5rem)] pb-7 pt-[clamp(1.75rem,5vw,2.25rem)]"
+            className="rsvp-tarjeta relative mx-auto flex min-w-0 flex-col px-[clamp(1rem,8cqw,3.5rem)] pb-7 pt-[clamp(1.75rem,5cqw,2.25rem)]"
             style={{
               borderImage: `url(${papelAcuarela}) 40% 44% fill / 6.5rem / 0 round`,
             }}
           >
             <h2
               id="rsvp-t"
-              className={`${estado === "editando" || estado === "enviando" ? "" : "sr-only"} mx-auto mt-2 w-full max-w-full text-center font-cursiva text-[clamp(2.125rem,9.3vw,4.2rem)] leading-[1.05] text-provenza`}
+              className={`${estado === "editando" || estado === "enviando" ? "" : "sr-only"} mx-auto mt-2 w-full max-w-full text-center font-cursiva text-[clamp(2.125rem,9.3cqw,4.2rem)] leading-[1.05] text-provenza`}
             >
               ¿Nos acompañas?
             </h2>
@@ -142,10 +142,10 @@ export function Rsvp() {
               </div>
             ) : (
               <>
-                <p className="mx-auto mt-2 max-w-sm text-center font-serif text-[clamp(1rem,4.2vw,1.125rem)] leading-snug text-provenza/85">
+                <p className="mx-auto mt-2 max-w-sm text-center font-serif text-[clamp(1rem,4.2cqw,1.125rem)] leading-snug text-provenza/85">
                   Nos hace mucha ilusión compartir este día contigo.
                 </p>
-                <p className="mx-auto mt-1 max-w-sm text-center font-serif text-[clamp(0.8rem,3.6vw,0.9rem)] italic leading-snug text-verde-hoja">
+                <p className="mx-auto mt-1 max-w-sm text-center font-serif text-[clamp(0.8rem,3.6cqw,0.9rem)] italic leading-snug text-verde-hoja">
                   Cada invitado debe confirmar su asistencia de manera
                   individual. Si asistís en pareja, cada persona deberá rellenar
                   y enviar su propia confirmación.
@@ -156,7 +156,7 @@ export function Rsvp() {
                   data-netlify="true"
                   onSubmit={enviar}
                   noValidate
-                  className="mt-[clamp(0.5rem,2.5vw,1rem)] min-w-0 space-y-[clamp(0.375rem,1.6vw,0.75rem)]"
+                  className="mt-[clamp(0.5rem,2.5cqw,1rem)] min-w-0 space-y-[clamp(0.375rem,1.6cqw,0.75rem)]"
                 >
                   <input
                     type="hidden"
@@ -200,7 +200,7 @@ export function Rsvp() {
                     <legend className={etiqueta}>
                       ¿Nos acompañarás el día de la boda?
                     </legend>
-                    <div className="mt-2 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                    <div className="mt-2 grid grid-cols-1 gap-2 frame-360:grid-cols-2">
                       {(
                         [
                           ["si", "Sí, allí estaré"],
@@ -209,7 +209,7 @@ export function Rsvp() {
                       ).map(([v, l]) => (
                         <label
                           key={v}
-                          className={`flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-full border px-3 py-2 text-center font-serif text-[clamp(0.875rem,3.8vw,1rem)] leading-tight transition-all duration-300 has-focus-visible:ring-2 has-focus-visible:ring-lavanda ${asiste === v ? "border-salvia-oscura bg-salvia-oscura text-crema shadow-[0_8px_20px_-12px_var(--salvia-oscura)]" : "border-lavanda/60 text-provenza hover:border-lavanda-oscura"}`}
+                          className={`flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-full border px-3 py-2 text-center font-serif text-[clamp(0.875rem,3.8cqw,1rem)] leading-tight transition-all duration-300 has-focus-visible:ring-2 has-focus-visible:ring-lavanda ${asiste === v ? "border-salvia-oscura bg-salvia-oscura text-crema shadow-[0_8px_20px_-12px_var(--salvia-oscura)]" : "border-lavanda/60 text-provenza hover:border-lavanda-oscura"}`}
                         >
                           <input
                             type="radio"
@@ -234,7 +234,7 @@ export function Rsvp() {
                   </fieldset>
 
                   {asiste === "si" && (
-                    <div className="aparecer space-y-[clamp(0.5rem,2vw,0.875rem)] pt-3">
+                    <div className="aparecer space-y-[clamp(0.5rem,2cqw,0.875rem)] pt-3">
                       <fieldset className="min-w-0">
                         <legend className={etiqueta}>
                           ¿Necesitarás transporte?
@@ -243,7 +243,7 @@ export function Rsvp() {
                           {trayectos.map(([n, l]) => (
                             <label
                               key={n}
-                              className="group flex min-h-10 min-w-0 cursor-pointer items-center gap-3 py-0 font-serif text-[clamp(0.9625rem,4.15vw,1.0625rem)] leading-snug text-provenza"
+                              className="group flex min-h-10 min-w-0 cursor-pointer items-center gap-3 py-0 font-serif text-[clamp(0.9625rem,4.15cqw,1.0625rem)] leading-snug text-provenza"
                             >
                               <input
                                 type="checkbox"
@@ -295,7 +295,7 @@ export function Rsvp() {
                     <button
                       type="submit"
                       disabled={estado === "enviando"}
-                      className="etiqueta inline-flex min-h-11 max-w-full items-center justify-center rounded-full border border-salvia-oscura bg-salvia-oscura px-[clamp(1.25rem,6vw,1.75rem)] py-2 text-[clamp(0.8125rem,3.85vw,0.9375rem)] leading-snug tracking-[0.12em] text-crema transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_var(--salvia-oscura)] disabled:opacity-60"
+                      className="etiqueta inline-flex min-h-11 max-w-full items-center justify-center rounded-full border border-salvia-oscura bg-salvia-oscura px-[clamp(1.25rem,6cqw,1.75rem)] py-2 text-[clamp(0.8125rem,3.85cqw,0.9375rem)] leading-snug tracking-[0.12em] text-crema transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_var(--salvia-oscura)] disabled:opacity-60"
                     >
                       {estado === "enviando"
                         ? "Enviando…"
@@ -348,7 +348,7 @@ function SobreVolando() {
       aria-label="Enviando tu confirmación"
       className="grid min-h-[26rem] place-items-center overflow-visible"
     >
-      <div className="sobre-vuelo relative aspect-[7/5] w-[min(78vw,340px)] [perspective:900px]">
+      <div className="sobre-vuelo relative aspect-[7/5] w-[min(78cqw,340px)] [perspective:900px]">
         <div
           className="absolute inset-0 bg-crema-oscura shadow-[0_18px_30px_-18px_oklch(0.3_0.03_80/0.6)]"
           style={cara}

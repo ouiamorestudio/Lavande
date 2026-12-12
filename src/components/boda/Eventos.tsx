@@ -24,13 +24,13 @@ export function Preboda() {
       {/* Crema que baja justo hasta el borde inferior de la guirnalda del cruce: el verde la delinea.
           Mismo ancho y centrado que la guirnalda (GuirnaldaCruce). */}
       <img src={silueta} alt="" aria-hidden width={1024} height={314}
-        className="pointer-events-none absolute left-1/2 top-0 z-[5] h-auto w-(--gw) max-w-none -translate-x-1/2 -translate-y-px [--gw:108vw] sm:[--gw:1150px]" />
+        className="pointer-events-none absolute left-1/2 top-0 z-[5] h-auto w-(--gw) max-w-none -translate-x-1/2 -translate-y-px [--gw:108cqw] frame-sm:[--gw:1150px]" />
       {/* El recorte crema queda dentro de las flores: los huecos inferiores dejan ver el verde. */}
-      <div className="relative flex min-h-[85svh] flex-col items-center justify-center overflow-hidden bg-verde-hoja px-16 pb-[66vw] pt-12 text-crema sm:pb-[600px]">
+      <div className="relative flex min-h-[85svh] flex-col items-center justify-center overflow-hidden bg-verde-hoja px-16 pb-[66cqw] pt-12 text-crema frame-sm:pb-[600px]">
         <img src={fondoVerde} alt="" aria-hidden width={1024} height={1536}
           className="pointer-events-none absolute inset-0 h-full w-full object-fill" />
-        <Revelar className="relative translate-y-4 w-full max-w-[15rem] text-center sm:max-w-xs">
-          <h2 id="preboda-t" className="font-cursiva whitespace-nowrap py-2 text-[4.4rem] leading-[1.1] text-crema sm:text-[5.5rem]">Preboda</h2>
+        <Revelar className="relative translate-y-4 w-full max-w-[15rem] text-center frame-sm:max-w-xs">
+          <h2 id="preboda-t" className="font-cursiva whitespace-nowrap py-2 text-[4.4rem] leading-[1.1] text-crema frame-sm:text-[5.5rem]">Preboda</h2>
           <span aria-hidden className="mx-auto mt-6 block h-px w-16 bg-crema/50" />
           <p className="mt-8 font-titulo-historia text-[1.4rem] leading-tight [text-shadow:0_0_0.6px_currentColor]">{p.lugar}</p>
           <p className="mx-auto mt-6 font-serif text-[1.05rem] font-medium leading-snug text-crema/85">
@@ -46,7 +46,7 @@ export function Preboda() {
       {/* La plaza recortada (sin papel) se superpone al verde; su suelo baja sobre la sección siguiente. */}
       <img src={plaza} alt="Ilustración en acuarela de una plaza de pueblo con fuente, olivos, lavandas y guirnaldas de luces"
         width={1313} height={729} loading="lazy"
-        className="relative left-1/2 z-[1] -mt-[56vw] block h-auto w-[120vw] max-w-none -translate-x-1/2 sm:-mt-[530px] sm:w-[1100px]" />
+        className="relative left-1/2 z-[1] -mt-[56cqw] block h-auto w-[120cqw] max-w-none -translate-x-1/2 frame-sm:-mt-[530px] frame-sm:w-[1100px]" />
     </section>
   );
 }
@@ -78,22 +78,22 @@ export function GranDia() {
   const corteIldefonso = nombreCeremonia?.lastIndexOf(" Ildefonso") ?? -1;
 
   return (
-    <section id="gran-dia" aria-labelledby="gran-dia-t" className="relative isolate scroll-mt-20 overflow-hidden bg-fondo-marco pt-12 sm:pt-16">
+    <section id="gran-dia" aria-labelledby="gran-dia-t" className="relative isolate scroll-mt-20 overflow-hidden bg-fondo-marco pt-12 frame-sm:pt-16">
       <PetalosCeremonia />
       <Revelar className="mx-auto max-w-5xl px-5">
-        <header className="mb-8 text-center sm:mb-10">
+        <header className="mb-8 text-center frame-sm:mb-10">
           <p className="etiqueta text-verde-hoja/80">Sábado, 26 de junio de 2027</p>
-          <h2 id="gran-dia-t" className="mt-3 whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Sí, quiero</h2>
+          <h2 id="gran-dia-t" className="mt-3 whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">Sí, quiero</h2>
         </header>
-        <div className="relative isolate mx-auto flex aspect-[7/6] max-w-sm flex-col justify-center px-9 pb-16 pt-8 text-center sm:px-12">
+        <div className="relative isolate mx-auto flex aspect-[7/6] max-w-sm flex-col justify-center px-9 pb-16 pt-8 text-center frame-sm:px-12">
           <img src={marcoCeremonia} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
           <div className="-translate-y-2">
             <p className="font-titulo-historia text-[1.7rem] leading-tight text-verde-hoja">
               {nombreCeremonia && corteIldefonso >= 0 ? (
                 <>
                   <span>{nombreCeremonia.slice(0, corteIldefonso)}</span>
-                  <br className="sm:hidden" />
-                  <span className="sm:ml-1">{nombreCeremonia.slice(corteIldefonso + 1)}</span>
+                  <br className="frame-sm:hidden" />
+                  <span className="frame-sm:ml-1">{nombreCeremonia.slice(corteIldefonso + 1)}</span>
                 </>
               ) : nombreCeremonia}
             </p>
@@ -107,7 +107,7 @@ export function GranDia() {
       </Revelar>
       <img src={iglesia} alt="Acuarela de la iglesia de Herreruela con los novios, olivos y lavandas"
         width={1270} height={691} loading="lazy"
-        className="relative left-1/2 mt-10 block h-auto w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]" />
+        className="relative left-1/2 mt-10 block h-auto w-[108cqw] max-w-none -translate-x-1/2 frame-sm:mt-14 frame-sm:w-[1100px]" />
     </section>
   );
 }
@@ -117,7 +117,7 @@ export function Celebracion() {
   return (
     <section id="celebracion" aria-labelledby="celebracion-t" className="relative scroll-mt-20 overflow-hidden bg-fondo-marco pt-6 text-center">
       <Revelar className="mx-auto max-w-md px-5">
-        <h2 id="celebracion-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Celebración</h2>
+        <h2 id="celebracion-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">Celebración</h2>
         <span aria-hidden className="mx-auto mt-4 block h-px w-14 bg-verde-hoja/25" />
         <p className="mt-7 font-titulo-historia text-[1.7rem] leading-tight tracking-wide text-verde-hoja">
           {r.nombre ?? "Lugar pendiente de confirmar"}
@@ -128,7 +128,7 @@ export function Celebracion() {
         {r.hora && <p className="mt-6 font-serif text-xl text-provenza">{r.hora}</p>}
         <BotonMapa href={r.mapa} className="mt-9 gap-1.5 border-verde-hoja px-4 py-2 text-[0.6rem] text-verde-hoja hover:bg-verde-hoja hover:text-crema" />
       </Revelar>
-      <div className="relative left-1/2 mt-10 w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]">
+      <div className="relative left-1/2 mt-10 w-[108cqw] max-w-none -translate-x-1/2 frame-sm:mt-14 frame-sm:w-[1100px]">
         <img src={fiesta} alt="Acuarela de una celebración al aire libre con música, baile y guirnaldas de luces"
           width={1672} height={941} loading="lazy" className="block h-auto w-full" />
         <DestellosGuirnaldas />
@@ -144,7 +144,7 @@ export function ListaBoda() {
   return (
     <section aria-labelledby="lista-t" className="relative bg-fondo-marco px-5 pb-12 pt-0 text-center">
       <Revelar className="mx-auto max-w-5xl">
-        <h2 id="lista-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Lista de boda</h2>
+        <h2 id="lista-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">Lista de boda</h2>
         <div className="relative isolate mx-auto mt-6 flex aspect-[7/6] max-w-sm flex-col items-center justify-center px-12 pb-12 pt-8">
           <img src={marcoCeremonia} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
           {visible ? (
@@ -183,7 +183,7 @@ export function InfoUtil() {
   return (
     <section id="info" aria-labelledby="info-t" className="relative scroll-mt-20 bg-fondo-marco px-5 pb-8 pt-6 text-center">
       <Revelar className="mx-auto max-w-md">
-        <h2 id="info-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Información útil</h2>
+        <h2 id="info-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">Información útil</h2>
         <span aria-hidden className="mx-auto mt-4 block h-px w-14 bg-verde-hoja/25" />
         <div className="mx-auto mt-8 max-w-[19rem] space-y-3">
           {bloques.map(([t, v]) => (

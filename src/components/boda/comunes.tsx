@@ -39,9 +39,9 @@ export function TituloSeccion({ etiqueta, titulo, id, cursiva = false }: { etiqu
     <header className="mb-12 text-center">
       <p className="etiqueta text-lavanda-oscura">{etiqueta}</p>
       {cursiva
-        ? <h2 id={id} className="mt-4 font-cursiva whitespace-nowrap py-2 text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">{titulo}</h2>
-        : <h2 id={id} className="mt-4 text-4xl leading-tight text-provenza sm:text-5xl md:text-6xl">{titulo}</h2>}
-      {!cursiva && <img src={guirnalda} alt="" loading="lazy" width={1536} height={512} className="mx-auto mt-4 h-16 w-auto sm:h-20" />}
+        ? <h2 id={id} className="mt-4 font-cursiva whitespace-nowrap py-2 text-[4.4rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">{titulo}</h2>
+        : <h2 id={id} className="mt-4 text-4xl leading-tight text-provenza frame-sm:text-5xl frame-md:text-6xl">{titulo}</h2>}
+      {!cursiva && <img src={guirnalda} alt="" loading="lazy" width={1536} height={512} className="mx-auto mt-4 h-16 w-auto frame-sm:h-20" />}
     </header>
   );
 }
@@ -76,7 +76,7 @@ export function BotonMapa({ href, className = "" }: { href: string | null; class
 
 export function Seccion({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-20 px-5 py-24 sm:py-32 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-20 px-5 py-24 frame-sm:py-32 ${className}`}>
       <div className="mx-auto max-w-5xl">{children}</div>
     </section>
   );
