@@ -130,19 +130,19 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
  *  `abierto` hace que el marco asome despacio justo cuando el sobre se funde. */
 export function Portada({ abierto }: { abierto?: boolean }) {
   return (
-    <section id="inicio" className="flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-fondo-marco sm:px-2 sm:pb-10 sm:pt-20">
-      <div className={`relative h-[100svh] w-full sm:aspect-[768/1344] sm:h-[min(88svh,170vw)] sm:w-auto ${abierto ? "asomarse" : ""}`}>
+    <section id="inicio" className="flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-fondo-marco frame-sm:px-2 frame-sm:pb-10 frame-sm:pt-20">
+      <div className={`relative h-[100svh] w-full frame-sm:aspect-[768/1344] frame-sm:h-[min(88svh,170vw)] frame-sm:w-auto ${abierto ? "asomarse" : ""}`}>
         <img src={marco} alt="Marco de lavandas y flores en acuarela" width={768} height={1344}
-          className="h-full w-full object-fill mix-blend-multiply sm:object-contain [animation:respirar_7s_ease-in-out_infinite]" />
+          className="h-full w-full object-fill mix-blend-multiply frame-sm:object-contain [animation:respirar_7s_ease-in-out_infinite]" />
         <div className="absolute inset-x-[30%] top-[16%] bottom-[16%] flex flex-col items-center justify-center text-center">
           <p className="etiqueta text-[0.7rem] text-lavanda-oscura">Nos casamos</p>
-          <h1 className="mt-10 text-[2.125rem] leading-[1.05] text-provenza sm:text-5xl">
+          <h1 className="mt-10 text-[2.125rem] leading-[1.05] text-provenza frame-sm:text-5xl">
             <span className="block">{boda.novios.ella}</span>
             <span className="block w-full italic text-lavanda">&amp;</span>
             <span className="block">{boda.novios.el}</span>
           </h1>
-          <p className="mt-10 font-serif text-sm text-provenza sm:text-lg">{boda.fechaTexto}</p>
-          <p className="etiqueta mt-2 text-[0.5rem] text-muted-foreground sm:text-[0.6rem]">{boda.lugarCorto}</p>
+          <p className="mt-10 font-serif text-sm text-provenza frame-sm:text-lg">{boda.fechaTexto}</p>
+          <p className="etiqueta mt-2 text-[0.5rem] text-muted-foreground frame-sm:text-[0.6rem]">{boda.lugarCorto}</p>
         </div>
         <Mariposas />
       </div>

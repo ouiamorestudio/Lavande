@@ -17,10 +17,10 @@ const tallos = [tallo2, tallo3, tallo1, tallo2, tallo3];
 
 export function Programa() {
   return (
-    <section id="programa" aria-labelledby="programa-t" className="relative bg-fondo-marco px-5 pb-4 pt-8 scroll-mt-16 sm:pb-6 sm:pt-10">
+    <section id="programa" aria-labelledby="programa-t" className="relative bg-fondo-marco px-5 pb-4 pt-8 scroll-mt-16 frame-sm:pb-6 frame-sm:pt-10">
       <Revelar>
-        <header className="mb-4 text-center sm:mb-6">
-          <h2 id="programa-t" className="whitespace-nowrap py-2 font-cursiva text-[3.8rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Programa del día</h2>
+        <header className="mb-4 text-center frame-sm:mb-6">
+          <h2 id="programa-t" className="whitespace-nowrap py-2 font-cursiva text-[3.8rem] leading-[1.1] text-provenza frame-sm:text-[5.5rem]">Programa del día</h2>
         </header>
         <div className="programa-recorrido relative mx-auto max-w-[36rem]">
           {tallos.slice(0, boda.programa.length - 1).map((tallo, i) => (
@@ -50,7 +50,7 @@ export function Programa() {
                     </div>
                     <figcaption className="programa-titulo etiqueta text-[0.6rem] text-lavanda-oscura">
                       <h3 className="font-sans">{p.titulo}</h3>
-                      {p.hora && <p className="mt-0.5 font-sans text-[0.65rem] font-normal tracking-wide text-verde-hoja/75 sm:text-xs">{p.hora}</p>}
+                      {p.hora && <p className="mt-0.5 font-sans text-[0.65rem] font-normal tracking-wide text-verde-hoja/75 frame-sm:text-xs">{p.hora}</p>}
                     </figcaption>
                   </figure>
                 </li>

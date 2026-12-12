@@ -31,19 +31,21 @@ function Index() {
     <>
       <Sobre onAbrir={() => setAbierto(true)} />
       <Navegacion />
-      <main>
-        <Portada abierto={abierto} />
-        <CuentaAtras />
-        <Historia />
-        <Preboda />
-        <GranDia />
-        <Celebracion />
-        <Programa />
-        <Rsvp />
-        <ListaBoda />
-        <InfoUtil />
-      </main>
-      <Cierre />
+      <div className="lectura-container">
+        <main>
+          <Portada abierto={abierto} />
+          <CuentaAtras />
+          <Historia />
+          <Preboda />
+          <GranDia />
+          <Celebracion />
+          <Programa />
+          <Rsvp />
+          <ListaBoda />
+          <InfoUtil />
+        </main>
+        <Cierre />
+      </div>
     </>
   );
 }

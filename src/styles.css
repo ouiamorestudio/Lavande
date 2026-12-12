@@ -9,6 +9,9 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant frame-360 (@container (width >= 360px));
+@custom-variant frame-sm (@container (width >= 40rem));
+@custom-variant frame-md (@container (width >= 48rem));
 
 /* Paleta Provenza: lavanda #B7A0D2 · azul provenzal #35466B · marfil #FAF7F0 · salvia #A5B09A */
 
@@ -166,6 +169,7 @@ body:has(.sobre-viewport) > .fondo-sobre { display: block; }
 .franja-safari.arriba { top: 0; }
 .franja-safari.abajo { bottom: 0; }
 .contenido-app { position: relative; z-index: 1; }
+.lectura-container { container-type: inline-size; }
 
 @utility papel {
   background-color: var(--card);
@@ -303,14 +307,8 @@ body:has(.sobre-viewport) > .fondo-sobre { display: block; }
     background-color: var(--fondo-marco);
   }
   body {
-    max-width: 600px;
+    max-width: 100svh;
     margin-inline: auto;
-  }
-  .sobre-viewport {
-    left: 50%;
-    right: auto;
-    width: min(100vw, 600px);
-    transform: translateX(-50%);
   }
   .sobre-3d {
     height: auto;
@@ -318,12 +316,7 @@ body:has(.sobre-viewport) > .fondo-sobre { display: block; }
     width: max(100%, 140dvh);
   }
   nav[aria-label="Principal"] {
-    right: max(calc((100vw - 600px) / 2 + 1rem), 1rem);
-  }
-  .fondo-sobre {
-    left: 50%;
-    width: min(100vw, 600px);
-    transform: translateX(-50%);
+    right: max(calc((100vw - 100svh) / 2 + 1rem), 1rem);
   }
 }
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
