@@ -32,13 +32,35 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
     setListo(true);
   }, []);
   useEffect(() => {
-    document.body.style.overflow = estado === "fuera" ? "" : "hidden";
-    if (estado === "fuera") { window.scrollTo(0, 0); return; }
-    // Mientras el sobre está en pantalla, la página se queda arriba (en la portada)
-    const pin = () => window.scrollTo(0, 0);
-    pin();
-    window.addEventListener("scroll", pin);
-    return () => window.removeEventListener("scroll", pin);
+    if (estado === "fuera") {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const root = document.documentElement;
+    const body = document.body;
+    const previousStyles = {
+      rootOverflow: root.style.overflow,
+      rootOverscrollBehavior: root.style.overscrollBehavior,
+      rootScrollBehavior: root.style.scrollBehavior,
+      bodyOverflow: body.style.overflow,
+      bodyOverscrollBehavior: body.style.overscrollBehavior,
+    };
+
+    root.style.overflow = "hidden";
+    root.style.overscrollBehavior = "none";
+    root.style.scrollBehavior = "auto";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+    window.scrollTo(0, 0);
+
+    return () => {
+      root.style.overflow = previousStyles.rootOverflow;
+      root.style.overscrollBehavior = previousStyles.rootOverscrollBehavior;
+      root.style.scrollBehavior = previousStyles.rootScrollBehavior;
+      body.style.overflow = previousStyles.bodyOverflow;
+      body.style.overscrollBehavior = previousStyles.bodyOverscrollBehavior;
+    };
   }, [estado]);
   const abrir = () => {
     if (estado !== "cerrado" || !listo) return;
@@ -51,7 +73,7 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
   const ab = estado === "abriendo";
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-      style={{ opacity: ab ? 0 : 1, transition: `opacity ${FUNDIDO}ms ease-in-out ${AL_45}ms` }}>
+      style={{ opacity: ab ? 0 : 1, touchAction: "none", transition: `opacity ${FUNDIDO}ms ease-in-out ${AL_45}ms` }}>
       <div className="sobre-3d relative aspect-[7/5] h-[100dvh] shrink-0 sm:h-auto sm:w-[min(82vw,620px)] sm:shadow-[0_25px_45px_-18px_oklch(0.3_0.03_80/0.55)]">
         {/* Mesa alrededor del sobre: una sombra enorme pinta el fondo sin tapar el interior */}
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "0 0 0 200vmax var(--crema-oscura)" }} />
