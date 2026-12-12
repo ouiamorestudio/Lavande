@@ -324,7 +324,9 @@ async function enviarAvisoNetlify(datos: RsvpInput) {
     busVuelta: datos.asiste === "si" && datos.busVuelta ? "Sí" : "No",
     mensaje: datos.mensaje || "",
   });
-  const response = await fetch("/Favicon.png", {
+  // La app se renderiza en servidor: un POST a "/" lo responde el SSR con un 200
+  // y nunca llega a Netlify Forms. Hay que enviarlo al formulario estático.
+  const response = await fetch("/netlify-forms.html", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: valores.toString(),
