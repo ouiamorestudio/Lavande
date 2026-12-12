@@ -79,7 +79,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#e8e0d0" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Isabel & Álvaro" },
@@ -116,6 +115,8 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <div aria-hidden className="fondo-sobre" style={{ backgroundImage: `url(${papel})` }} />
+        <div aria-hidden className="franja-safari arriba" />
+        <div aria-hidden className="franja-safari abajo" />
         <div className="contenido-app">{children}</div>
         <Scripts />
       </body>
