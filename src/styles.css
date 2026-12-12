@@ -250,6 +250,31 @@
 .sin-animaciones { scroll-behavior: auto; }
 
 .sobre-3d { perspective: 1400px; }
+@media (min-width: 640px) and (max-width: 1440px) and (min-height: 700px) and (hover: none) and (pointer: coarse) {
+  .sobre-3d {
+    height: 100dvh;
+    max-height: none;
+    width: 140dvh;
+  }
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  html {
+    background-color: var(--fondo-marco);
+  }
+  body {
+    max-width: 1024px;
+    margin-inline: auto;
+  }
+  .sobre-viewport {
+    left: 50%;
+    right: auto;
+    width: min(100vw, 1024px);
+    transform: translateX(-50%);
+  }
+  nav[aria-label="Principal"] {
+    right: max(calc((100vw - 1024px) / 2 + 1rem), 1rem);
+  }
+}
 .historia-papel { border-radius: 50% / 12%; }
 .relieve-claro { color: oklch(1 0 0 / 0.75); }
 .relieve-oscuro { color: oklch(0.6 0.05 75 / 0.45); }

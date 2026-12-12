@@ -72,7 +72,7 @@ export function Sobre({ onAbrir }: { onAbrir?: () => void }) {
   if (estado === "fuera") return null;
   const ab = estado === "abriendo";
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
+    <div className="sobre-viewport fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
       style={{ opacity: ab ? 0 : 1, touchAction: "none", transition: `opacity ${FUNDIDO}ms ease-in-out ${AL_45}ms` }}>
       <div className="sobre-3d relative aspect-[7/5] h-[100dvh] shrink-0 sm:h-auto sm:max-h-[600px] sm:w-[min(82vw,550px)] sm:shadow-[0_25px_45px_-18px_oklch(0.3_0.03_80/0.55)]">
         {/* Mesa alrededor del sobre: una sombra enorme pinta el fondo sin tapar el interior */}
