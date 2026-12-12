@@ -299,10 +299,31 @@ body:has(.sobre-viewport) > .fondo-sobre { display: block; }
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  html {
+    background-color: var(--fondo-marco);
+  }
+  body {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .sobre-viewport {
+    left: 50%;
+    right: auto;
+    width: min(100vw, 600px);
+    transform: translateX(-50%);
+  }
   .sobre-3d {
     height: auto;
     max-height: none;
-    width: max(100vw, 140dvh);
+    width: max(100%, 140dvh);
+  }
+  nav[aria-label="Principal"] {
+    right: max(calc((100vw - 600px) / 2 + 1rem), 1rem);
+  }
+  .fondo-sobre {
+    left: 50%;
+    width: min(100vw, 600px);
+    transform: translateX(-50%);
   }
 }
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
