@@ -14,6 +14,7 @@ import silueta from "@/assets/preboda-silueta-ajustada.png";
 import fondoVerde from "@/assets/preboda-fondo-verde.jpg";
 import { boda } from "@/config/boda";
 import { BotonMapa, Revelar } from "./comunes";
+import { DestellosBola, DestellosGuirnaldas } from "./DestellosBola";
 export { Programa } from "./ProgramaDelDia";
 
 export function Preboda() {
@@ -73,6 +74,9 @@ function PetalosCeremonia() {
 }
 
 export function GranDia() {
+  const nombreCeremonia = boda.ceremonia.nombre;
+  const corteIldefonso = nombreCeremonia?.lastIndexOf(" Ildefonso") ?? -1;
+
   return (
     <section id="gran-dia" aria-labelledby="gran-dia-t" className="relative isolate scroll-mt-20 overflow-hidden bg-fondo-marco pt-12 sm:pt-16">
       <PetalosCeremonia />
@@ -84,7 +88,15 @@ export function GranDia() {
         <div className="relative isolate mx-auto flex aspect-[7/6] max-w-sm flex-col justify-center px-9 pb-16 pt-8 text-center sm:px-12">
           <img src={marcoCeremonia} alt="" aria-hidden width={1152} height={1440} className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-fill" />
           <div className="-translate-y-2">
-            <p className="font-titulo-historia text-[1.7rem] leading-tight text-verde-hoja">{boda.ceremonia.nombre}</p>
+            <p className="font-titulo-historia text-[1.7rem] leading-tight text-verde-hoja">
+              {nombreCeremonia && corteIldefonso >= 0 ? (
+                <>
+                  <span>{nombreCeremonia.slice(0, corteIldefonso)}</span>
+                  <br className="sm:hidden" />
+                  <span className="sm:ml-1">{nombreCeremonia.slice(corteIldefonso + 1)}</span>
+                </>
+              ) : nombreCeremonia}
+            </p>
             <span aria-hidden className="mx-auto mt-4 block h-px w-14 bg-verde-hoja/25" />
             <p className="mt-4 font-serif text-2xl text-provenza">{boda.ceremonia.hora}</p>
           </div>
@@ -116,9 +128,12 @@ export function Celebracion() {
         {r.hora && <p className="mt-6 font-serif text-xl text-provenza">{r.hora}</p>}
         <BotonMapa href={r.mapa} className="mt-9 gap-1.5 border-verde-hoja px-4 py-2 text-[0.6rem] text-verde-hoja hover:bg-verde-hoja hover:text-crema" />
       </Revelar>
-      <img src={fiesta} alt="Acuarela de una celebración al aire libre con música, baile y guirnaldas de luces"
-        width={1672} height={941} loading="lazy"
-        className="relative left-1/2 mt-10 block h-auto w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]" />
+      <div className="relative left-1/2 mt-10 w-[108vw] max-w-none -translate-x-1/2 sm:mt-14 sm:w-[1100px]">
+        <img src={fiesta} alt="Acuarela de una celebración al aire libre con música, baile y guirnaldas de luces"
+          width={1672} height={941} loading="lazy" className="block h-auto w-full" />
+        <DestellosGuirnaldas />
+        <DestellosBola />
+      </div>
     </section>
   );
 }
@@ -168,7 +183,7 @@ export function InfoUtil() {
   return (
     <section id="info" aria-labelledby="info-t" className="relative scroll-mt-20 bg-fondo-marco px-5 pb-8 pt-6 text-center">
       <Revelar className="mx-auto max-w-md">
-        <h2 id="info-t" className="whitespace-nowrap py-2 font-cursiva text-[3.6rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Información útil</h2>
+        <h2 id="info-t" className="whitespace-nowrap py-2 font-cursiva text-[4.4rem] leading-[1.1] text-provenza sm:text-[5.5rem]">Información útil</h2>
         <span aria-hidden className="mx-auto mt-4 block h-px w-14 bg-verde-hoja/25" />
         <div className="mx-auto mt-8 max-w-[19rem] space-y-3">
           {bloques.map(([t, v]) => (

@@ -19,7 +19,7 @@ const CAIDAS = [
 /** Cierre con una franja de pétalos en acuarela y una caída continua sobre el mensaje. */
 export function Cierre() {
   return (
-    <footer className="relative isolate overflow-y-clip bg-fondo-marco pb-12 text-center sm:pb-16">
+    <footer className="relative isolate overflow-y-clip bg-fondo-marco pb-2 text-center">
       <div aria-hidden className="pointer-events-none absolute inset-0 z-20 [container-type:size]">
         {CAIDAS.map((c, i) => {
           const petalo = PETALOS[i % PETALOS.length];
@@ -43,14 +43,7 @@ export function Cierre() {
           width={832} height={483} loading="lazy" className="mx-auto mt-6 h-auto w-32 sm:w-36" />
       </div>
       <p className="mx-auto mt-10 max-w-2xl px-5 text-xs leading-relaxed text-lavanda-oscura/75">
-        © {new Date().getFullYear()} Oui Amore Studio. Derechos reservados sobre
-        el diseño, la selección, la edición y la composición originales, y el
-        código propio. Las imágenes generadas con IA se usan conforme a las
-        condiciones de cada proveedor; sus resultados pueden no ser exclusivos
-        y pueden estar sujetos a derechos de terceros. Esta web se licencia
-        para la celebración contratada; no se permite copiar, reutilizar,
-        distribuir ni revender la plantilla sin autorización previa por
-        escrito.
+        © {new Date().getFullYear()} Oui Amore Studio.
       </p>
     </footer>
   );

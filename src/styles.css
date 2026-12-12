@@ -189,6 +189,53 @@
 .mariposa { animation: volar 9s ease-in-out infinite; }
 .mariposa .ala-i, .mariposa .ala-d { transform-origin: 12px 8px; animation: aletear 0.35s ease-in-out infinite; }
 
+@keyframes destello-brillar {
+  0%, 38%, 100% { opacity: 0; transform: scale(0.18) rotate(0deg); }
+  48% { opacity: var(--pico, 1); transform: scale(1) rotate(45deg); }
+  60% { opacity: 0.55; transform: scale(0.62) rotate(90deg); }
+}
+@keyframes bola-rotar { to { transform: rotate(360deg); } }
+@keyframes bola-pulsar { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
+.destello {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  background: radial-gradient(circle, oklch(1 0.02 85) 0 8%, oklch(0.98 0.08 82 / 0.9) 15%, oklch(0.94 0.13 75 / 0.42) 35%, transparent 72%);
+  filter: drop-shadow(0 0 3px oklch(0.98 0.08 82 / 0.9));
+  animation: destello-brillar var(--dur, 3s) ease-in-out var(--d, 0s) infinite;
+}
+.destello-guirnalda {
+  clip-path: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(1 0.025 85) 0 18%, oklch(0.96 0.14 80 / 0.9) 38%, transparent 74%);
+  filter: drop-shadow(0 0 4px oklch(0.97 0.12 80 / 0.9));
+}
+.bola-halo {
+  background: radial-gradient(circle, oklch(0.97 0.13 82 / 0.48), oklch(0.82 0.12 305 / 0.18) 48%, transparent 76%);
+  filter: blur(2px);
+  animation: bola-pulsar 2.6s ease-in-out infinite;
+}
+.bola-luz {
+  background: conic-gradient(from 15deg, transparent 0 38deg, oklch(1 0.04 85 / 0.8) 46deg 56deg, transparent 64deg 150deg, oklch(0.96 0.12 305 / 0.55) 172deg 184deg, transparent 198deg 280deg, oklch(0.98 0.13 82 / 0.65) 300deg 316deg, transparent 328deg);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+.bola-giro { animation: bola-rotar 7s linear infinite; }
+.bola-giro-2 { animation-duration: 11s; animation-direction: reverse; }
+.bola-luz-2 { opacity: 0.45; filter: hue-rotate(32deg); }
+.bola-facetas {
+  background: repeating-conic-gradient(from 8deg, transparent 0 8deg, oklch(1 0.02 85 / 0.45) 9deg 10deg, transparent 11deg 18deg);
+  mask-image: radial-gradient(circle, #000 45%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .destello, .bola-giro, .bola-halo { animation: none; }
+  .destello { opacity: 0.65; }
+  .destello-guirnalda { opacity: 0.8; }
+}
+
 /* Reducción de animaciones: sistema o preferencia del usuario */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
