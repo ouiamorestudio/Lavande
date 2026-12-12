@@ -353,9 +353,9 @@ function SobreVolando() {
           className="absolute inset-0 bg-crema-oscura shadow-[0_18px_30px_-18px_oklch(0.3_0.03_80/0.6)]"
           style={cara}
         />
-        <div className="sobre-carta absolute inset-x-[6%] top-[4%] h-[80%] rounded-[2px] bg-crema shadow-sm" />
+        <div className="sobre-carta absolute inset-x-[6%] top-[4%] z-[3] h-[80%] rounded-[2px] bg-crema shadow-sm" />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 z-[4]"
           style={{
             ...cara,
             clipPath: "polygon(0 0, 50% 50%, 0 100%)",
@@ -363,7 +363,7 @@ function SobreVolando() {
           }}
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 z-[4]"
           style={{
             ...cara,
             clipPath: "polygon(100% 0, 50% 50%, 100% 100%)",
@@ -371,7 +371,7 @@ function SobreVolando() {
           }}
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 z-[4]"
           style={{
             ...cara,
             clipPath: "polygon(0 100%, 50% 50%, 100% 100%)",
@@ -379,7 +379,7 @@ function SobreVolando() {
               "brightness(1.01) drop-shadow(0 -1px 1px oklch(0.4 0.03 75/0.3))",
           }}
         />
-        <div className="sobre-solapa absolute inset-x-0 top-0 h-1/2 origin-top [transform-style:preserve-3d]">
+        <div className="sobre-solapa absolute inset-x-0 top-0 z-[2] h-1/2 origin-top [transform-style:preserve-3d]">
           <div
             className="absolute inset-0"
             style={{
@@ -395,7 +395,7 @@ function SobreVolando() {
           aria-hidden
           width={1024}
           height={1024}
-          className="sobre-sello absolute left-1/2 top-1/2 h-[26%] w-auto -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_4px_oklch(0.25_0.03_118/0.5)]"
+          className="sobre-sello absolute left-1/2 top-1/2 z-[6] h-[26%] w-auto -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_3px_4px_oklch(0.25_0.03_118/0.5)]"
         />
       </div>
     </div>
